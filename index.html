@@ -96,7 +96,7 @@ footer b{color:var(--ink)}
 <div class="scroll"><table><thead><tr><th>Día</th><th>AM</th><th>PM</th><th>Spare</th><th>Sin franja</th><th>Cumple</th><th>No cumple</th><th>Sin dato</th><th>Total</th></tr></thead><tbody id="tbody"></tbody></table></div>
 </details>
 
-<footer id="pie">Se actualiza unas 4 veces por jornada (9:30, 12:30, 14:30 y 17:30, hora de Chile) desde la planilla de servicio.</footer>
+<footer id="pie">Se actualiza cada una hora desde la planilla de servicio.</footer>
 </main>
 <div id="tip" role="tooltip"></div>
 <script src="datos.js"></script>
@@ -156,7 +156,7 @@ if (!D) {
   let horas = null;
   if (m) horas = (Date.now() - new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5])) / 36e5;
   const pie = $('pie');
-  pie.innerHTML = `Actualizado: <b>${esc(act)}</b>${horas !== null && horas > 6 ? ' <span class="stale">(hace más de 6 horas)</span>' : ''}. ` + esc(pie.textContent);
+  pie.innerHTML = `Actualizado: <b>${esc(act)}</b>${horas !== null && horas > 3 ? ' <span class="stale">(hace más de 3 horas)</span>' : ''}. ` + esc(pie.textContent);
 
   const casos = Array.isArray(D.casos) ? D.casos : null;
   const SLAK = ['Cumple','No cumple','Sin dato'];
