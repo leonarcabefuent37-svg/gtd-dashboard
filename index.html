@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos GTD: AM/PM y SLA</title>
+<meta name="claude:search" content="Panel de casos de servicio en curso: cuántos están coordinados en la mañana (AM) o en la tarde (PM), cuántos hay cada día y cuántos cumplen o no el SLA. Muestra cifras grandes arriba, barras apiladas por día y una tabla. Es un tablero o reporte de cumplimiento con solo totales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#191919,#efefef);--muted:light-dark(#5e5a55,#a39e97);--line:light-dark(#d4cfc7,#36312c);--accent:#c8371e;
+--am:light-dark(#257de0,#338ced);--pm:light-dark(#f47230,#e76624);--spare:light-dark(#00b894,#00a888);--none:light-dark(#b9b3aa,#57514a);--ok:#0aac23;--bad:#dc3c3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 4px}
+.lead{margin:0;color:var(--muted);max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:24px 0}
+.kpi{background:var(--panel);padding:16px;border-top:4px solid var(--ink)}
+.kpi p{margin:0}.kpi .n{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:14px}
+.kpi.ok{border-color:var(--ok)}.kpi.bad{border-color:var(--bad)}.kpi.am{border-color:var(--am)}.kpi.pm{border-color:var(--pm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+section.card{background:var(--panel);padding:20px 16px}
+.sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.row .d{color:var(--muted)}.row.hoy .d{color:var(--ink);font-weight:700}
+.row .t{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:2px;height:22px}
+.bar span{display:block;height:100%;border-radius:0 4px 4px 0;cursor:default}
+.bar span+span{border-radius:0 4px 4px 0}
+.bar span:not(:last-child){border-radius:0}
+.bar span:first-child{border-radius:0}
+.bar span:last-child{border-radius:0 4px 4px 0}
+.vacío{color:var(--muted)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;font-size:13px;border-radius:4px;display:none;z-index:9;white-space:nowrap}
+details{margin-top:16px;background:var(--panel);padding:12px 16px}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+footer{margin-top:20px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+.stale{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header id="encabezado">
+<h1 id="titular">Casos GTD: AM/PM y cumplimiento SLA</h1>
+<p class="lead" id="bajada">Casos coordinados por día, franja de atención y si cumplen el SLA. Solo totales, sin datos de clientes.</p>
+</header>
+
+<div class="kpis" id="cifras"></div>
+
+<div class="grid">
+<section class="card" id="por-dia">
+<h2>Casos por día y franja</h2>
+<p class="sub">Según fecha coordinada.</p>
+<ul class="legend" id="ley-franja"></ul>
+<div id="graf-franja"></div>
+</section>
+<section class="card" id="sla-dia">
+<h2>Cumplimiento SLA por día</h2>
+<p class="sub">El número de la derecha es el % que cumple, de los casos con dato.</p>
+<ul class="legend" id="ley-sla"></ul>
+<div id="graf-sla"></div>
+</section>
+</div>
+
+<details id="tabla">
+<summary>Ver tabla por día</summary>
+<div class="scroll"><table><thead><tr><th>Día</th><th>AM</th><th>PM</th><th>Spare</th><th>Sin franja</th><th>Cumple</th><th>No cumple</th><th>Sin dato</th><th>Total</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</details>
+
+<footer id="pie">Se actualiza unas 4 veces por jornada (9:30, 12:30, 14:30 y 17:30, hora de Chile) desde la planilla de servicio.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+<script src="datos.js"></script>
+<script>
+{
+const D = window.DATOS_GTD;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => Number(v) || 0;
+const FR = [['AM','AM','--am'],['PM','PM','--pm'],['Spare','Spare','--spare'],['Sin franja','Sin franja','--none']];
+const SL = [['Cumple','Cumple SLA','--ok'],['No cumple','No cumple SLA','--bad'],['Sin dato','Sin dato','--none']];
+const legend = (el, keys) => { $(el).innerHTML = keys.map(([k,l,c]) => `<li><i style="background:var(${c})"></i>${esc(l)}</li>`).join(''); };
+legend('ley-franja', FR); legend('ley-sla', SL);
+
+if (!D) {
+  $('cifras').innerHTML = '<p class="vacío">Todavía no hay datos publicados.</p>';
+} else {
+  const hoyD = new Date();
+  const hoy = `${hoyD.getFullYear()}-${String(hoyD.getMonth()+1).padStart(2,'0')}-${String(hoyD.getDate()).padStart(2,'0')}`;
+  const fmt = d => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    const [y,m,dd] = d.split('-').map(Number);
+    const t = new Date(y, m-1, dd).toLocaleDateString('es-CL', {weekday:'short', day:'numeric', month:'short'});
+    return d === hoy ? 'Hoy, ' + t : t;
+  };
+  const s = D.sla || {}, f = D.franja || {};
+  const conDato = num(s['Cumple']) + num(s['No cumple']);
+  const pct = conDato ? Math.round(100 * num(s['Cumple']) / conDato) : null;
+
+  $('titular').textContent = pct === null ? 'Casos GTD: AM/PM y cumplimiento SLA'
+    : `${pct}% de los casos cumple el SLA`;
+  $('bajada').textContent = `${num(s['Cumple'])} de ${conDato} casos con dato cumplen el SLA${conDato < num(D.total) ? `, sobre ${num(D.total)} casos en la planilla` : ''}. Solo totales, sin datos de clientes.`;
+
+  const kpis = [
+    ['Casos en total', num(D.total), ''],
+    ['AM (mañana)', num(f['AM']), 'am'],
+    ['PM (tarde)', num(f['PM']), 'pm'],
+    ['Cumplen SLA', num(s['Cumple']), 'ok'],
+    ['No cumplen SLA', num(s['No cumple']), 'bad'],
+  ];
+  $('cifras').innerHTML = kpis.map(([l,n,c]) => `<div class="kpi ${c}"><p class="n">${n}</p><p class="l">${esc(l)}</p></div>`).join('');
+
+  const dias = (D.dias || []).map(d => ({...d, total: FR.reduce((a,[k]) => a + num(d[k]), 0)}));
+  const max = Math.max(1, ...dias.map(d => d.total));
+  const barras = (keys, extra) => dias.map(d => {
+    const segs = keys.filter(([k]) => num(d[k]) > 0).map(([k,l,c]) =>
+      `<span style="width:${100*num(d[k])/max}%;background:var(${c})" data-tip="${esc(fmt(d.dia))} · ${esc(l)}: ${num(d[k])}"></span>`).join('');
+    return `<div class="row${d.dia===hoy?' hoy':''}"><span class="d">${esc(fmt(d.dia))}</span><div class="bar">${segs}</div><span class="t">${extra(d)}</span></div>`;
+  }).join('') || '<p class="vacío">Sin casos.</p>';
+  $('graf-franja').innerHTML = barras(FR, d => d.total);
+  $('graf-sla').innerHTML = barras(SL, d => { const c = num(d['Cumple']) + num(d['No cumple']); return c ? Math.round(100*num(d['Cumple'])/c) + '%' : '–'; });
+
+  $('tbody').innerHTML = dias.map(d => `<tr><td>${esc(fmt(d.dia))}</td>${['AM','PM','Spare','Sin franja','Cumple','No cumple','Sin dato'].map(k => `<td>${num(d[k])}</td>`).join('')}<td>${d.total}</td></tr>`).join('');
+
+  const act = String(D.actualizado || '');
+  const m = act.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+  let horas = null;
+  if (m) horas = (Date.now() - new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5])) / 36e5;
+  const pie = $('pie');
+  pie.innerHTML = `Actualizado: <b>${esc(act)}</b>${horas !== null && horas > 6 ? ' <span class="stale">(hace más de 6 horas)</span>' : ''}. ` + esc(pie.textContent);
+
+  const tip = $('tip');
+  document.addEventListener('pointerover', e => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.display='none'; return; } tip.textContent = t.dataset.tip; tip.style.display='block'; });
+  document.addEventListener('pointermove', e => { if (tip.style.display==='block') { tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; } });
+}
+}
+</script>
+</body>
+</html>
