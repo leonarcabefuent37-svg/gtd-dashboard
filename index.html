@@ -44,6 +44,18 @@ summary{cursor:pointer;font-weight:500;min-height:32px}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
+button.kpi{font:inherit;color:inherit;text-align:left;cursor:pointer;border-left:0;border-right:0;border-bottom:0}
+button.kpi:hover,.bar span:hover,td.c:hover{filter:brightness(.92)}
+button.kpi:focus-visible,.bar span:focus-visible,td.c:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar span{cursor:pointer}td.c{cursor:pointer;text-decoration:underline dotted}
+#detalle{margin-top:16px;background:var(--panel);padding:20px 16px;border-top:4px solid var(--accent)}
+#detalle[hidden]{display:none}
+.det-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.det-top button{font:inherit;min-height:44px;padding:0 16px;background:transparent;color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tks li{padding:8px 10px;border:1px solid var(--line);font-size:14px}
+.tks b{display:block;font-variant-numeric:tabular-nums}.tks span{color:var(--muted)}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
 footer{margin-top:20px;color:var(--muted);font-size:14px}
 footer b{color:var(--ink)}
 .stale{color:var(--accent);font-weight:700}
@@ -53,7 +65,7 @@ footer b{color:var(--ink)}
 <main>
 <header id="encabezado">
 <h1 id="titular">Casos GTD: AM/PM y cumplimiento SLA</h1>
-<p class="lead" id="bajada">Casos coordinados por día, franja de atención y si cumplen el SLA. Solo totales, sin datos de clientes.</p>
+<p class="lead" id="bajada">Casos coordinados por día, franja de atención y si cumplen el SLA. Sin datos de clientes.</p>
 </header>
 
 <div class="kpis" id="cifras"></div>
@@ -72,6 +84,12 @@ footer b{color:var(--ink)}
 <div id="graf-sla"></div>
 </section>
 </div>
+
+<p class="hint">Toca una cifra, una barra o una celda de la tabla para ver sus tickets.</p>
+<section id="detalle" hidden aria-live="polite">
+<div class="det-top"><h2 id="det-titulo">Tickets</h2><button type="button" id="det-cerrar">Cerrar</button></div>
+<ul class="tks" id="det-lista"></ul>
+</section>
 
 <details id="tabla">
 <summary>Ver tabla por día</summary>
@@ -110,28 +128,28 @@ if (!D) {
 
   $('titular').textContent = pct === null ? 'Casos GTD: AM/PM y cumplimiento SLA'
     : `${pct}% de los casos cumple el SLA`;
-  $('bajada').textContent = `${num(s['Cumple'])} de ${conDato} casos con dato cumplen el SLA${conDato < num(D.total) ? `, sobre ${num(D.total)} casos en la planilla` : ''}. Solo totales, sin datos de clientes.`;
+  $('bajada').textContent = `${num(s['Cumple'])} de ${conDato} casos con dato cumplen el SLA${conDato < num(D.total) ? `, sobre ${num(D.total)} casos en la planilla` : ''}. Sin datos de clientes.`;
 
   const kpis = [
-    ['Casos en total', num(D.total), ''],
-    ['AM (mañana)', num(f['AM']), 'am'],
-    ['PM (tarde)', num(f['PM']), 'pm'],
-    ['Cumplen SLA', num(s['Cumple']), 'ok'],
-    ['No cumplen SLA', num(s['No cumple']), 'bad'],
+    ['Casos en total', num(D.total), '', ''],
+    ['AM (mañana)', num(f['AM']), 'am', '|AM'],
+    ['PM (tarde)', num(f['PM']), 'pm', '|PM'],
+    ['Cumplen SLA', num(s['Cumple']), 'ok', '|Cumple'],
+    ['No cumplen SLA', num(s['No cumple']), 'bad', '|No cumple'],
   ];
-  $('cifras').innerHTML = kpis.map(([l,n,c]) => `<div class="kpi ${c}"><p class="n">${n}</p><p class="l">${esc(l)}</p></div>`).join('');
+  $('cifras').innerHTML = kpis.map(([l,n,c,k]) => `<button type="button" class="kpi ${c}" data-f="${esc(k)}"><p class="n">${n}</p><p class="l">${esc(l)}</p></button>`).join('');
 
   const dias = (D.dias || []).map(d => ({...d, total: FR.reduce((a,[k]) => a + num(d[k]), 0)}));
   const max = Math.max(1, ...dias.map(d => d.total));
   const barras = (keys, extra) => dias.map(d => {
     const segs = keys.filter(([k]) => num(d[k]) > 0).map(([k,l,c]) =>
-      `<span style="width:${100*num(d[k])/max}%;background:var(${c})" data-tip="${esc(fmt(d.dia))} · ${esc(l)}: ${num(d[k])}"></span>`).join('');
+      `<span tabindex="0" role="button" data-f="${esc(d.dia + '|' + k)}" style="width:${100*num(d[k])/max}%;background:var(${c})" data-tip="${esc(fmt(d.dia))} · ${esc(l)}: ${num(d[k])}"></span>`).join('');
     return `<div class="row${d.dia===hoy?' hoy':''}"><span class="d">${esc(fmt(d.dia))}</span><div class="bar">${segs}</div><span class="t">${extra(d)}</span></div>`;
   }).join('') || '<p class="vacío">Sin casos.</p>';
   $('graf-franja').innerHTML = barras(FR, d => d.total);
   $('graf-sla').innerHTML = barras(SL, d => { const c = num(d['Cumple']) + num(d['No cumple']); return c ? Math.round(100*num(d['Cumple'])/c) + '%' : '–'; });
 
-  $('tbody').innerHTML = dias.map(d => `<tr><td>${esc(fmt(d.dia))}</td>${['AM','PM','Spare','Sin franja','Cumple','No cumple','Sin dato'].map(k => `<td>${num(d[k])}</td>`).join('')}<td>${d.total}</td></tr>`).join('');
+  $('tbody').innerHTML = dias.map(d => `<tr><td>${esc(fmt(d.dia))}</td>${['AM','PM','Spare','Sin franja','Cumple','No cumple','Sin dato'].map(k => num(d[k]) ? `<td class="c" tabindex="0" data-f="${esc(d.dia + '|' + k)}">${num(d[k])}</td>` : '<td>0</td>').join('')}<td class="c" tabindex="0" data-f="${esc(d.dia + '|')}">${d.total}</td></tr>`).join('');
 
   const act = String(D.actualizado || '');
   const m = act.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
@@ -139,6 +157,26 @@ if (!D) {
   if (m) horas = (Date.now() - new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5])) / 36e5;
   const pie = $('pie');
   pie.innerHTML = `Actualizado: <b>${esc(act)}</b>${horas !== null && horas > 6 ? ' <span class="stale">(hace más de 6 horas)</span>' : ''}. ` + esc(pie.textContent);
+
+  const casos = Array.isArray(D.casos) ? D.casos : null;
+  const SLAK = ['Cumple','No cumple','Sin dato'];
+  const mostrar = clave => {
+    const [dia, k] = clave.split('|');
+    const titulo = [k ? (SLAK.includes(k) ? (k === 'Sin dato' ? 'SLA sin dato' : k + ' SLA') : k) : 'Todos los casos', dia ? fmt(dia) : ''].filter(Boolean).join(' · ');
+    $('det-titulo').textContent = titulo;
+    const L = $('det-lista');
+    if (!casos) { L.innerHTML = '<li>El detalle de tickets aparece desde la próxima actualización.</li>'; }
+    else {
+      const sel = casos.filter(c => (!dia || c.dia === dia) && (!k || c.franja === k || c.sla === k));
+      $('det-titulo').textContent = `${titulo} (${sel.length})`;
+      L.innerHTML = sel.map(c => `<li><b>${esc(c.ticket)}</b><span>${esc(fmt(c.dia))} · ${esc(c.franja)} · ${esc(c.sla)}</span></li>`).join('') || '<li>Sin tickets.</li>';
+    }
+    $('detalle').hidden = false;
+    $('detalle').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
+  };
+  document.addEventListener('click', e => { const t = e.target.closest('[data-f]'); if (t) mostrar(t.dataset.f); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('span[data-f],td[data-f]')) { e.preventDefault(); mostrar(e.target.dataset.f); } });
+  $('det-cerrar').addEventListener('click', () => { $('detalle').hidden = true; });
 
   const tip = $('tip');
   document.addEventListener('pointerover', e => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.display='none'; return; } tip.textContent = t.dataset.tip; tip.style.display='block'; });
