@@ -1,15 +1,15 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-18 12:50",
+ "actualizado": "2026-12-18 13:50",
  "total": 16,
  "franja": {
   "AM": 3,
-  "PM": 8,
-  "Spare": 4,
-  "Sin franja": 1
+  "PM": 10,
+  "Spare": 3,
+  "Sin franja": 0
  },
  "sla": {
-  "Cumple": 13,
-  "No cumple": 3,
+  "Cumple": 12,
+  "No cumple": 4,
   "Sin dato": 0
  },
  "dias": [
@@ -17,19 +17,19 @@ window.DATOS_GTD = {
    "dia": "2026-12-18",
    "AM": 1,
    "PM": 4,
-   "Spare": 3,
+   "Spare": 2,
    "Sin franja": 0,
-   "Cumple": 5,
-   "No cumple": 3,
+   "Cumple": 3,
+   "No cumple": 4,
    "Sin dato": 0
   },
   {
    "dia": "2026-12-21",
    "AM": 0,
-   "PM": 3,
+   "PM": 5,
    "Spare": 0,
    "Sin franja": 0,
-   "Cumple": 3,
+   "Cumple": 5,
    "No cumple": 0,
    "Sin dato": 0
   },
@@ -52,16 +52,6 @@ window.DATOS_GTD = {
    "Cumple": 1,
    "No cumple": 0,
    "Sin dato": 0
-  },
-  {
-   "dia": "Sin fecha",
-   "AM": 0,
-   "PM": 0,
-   "Spare": 0,
-   "Sin franja": 1,
-   "Cumple": 1,
-   "No cumple": 0,
-   "Sin dato": 0
   }
  ],
  "casos": [
@@ -69,7 +59,7 @@ window.DATOS_GTD = {
    "ticket": "RITM0089709",
    "dia": "2026-12-18",
    "franja": "AM",
-   "sla": "Cumple",
+   "sla": "No cumple",
    "resp": "IBM"
   },
   {
@@ -101,13 +91,6 @@ window.DATOS_GTD = {
    "resp": "IBM"
   },
   {
-   "ticket": "INC0061886",
-   "dia": "2026-12-18",
-   "franja": "Spare",
-   "sla": "Cumple",
-   "resp": "Reg.Civil"
-  },
-  {
    "ticket": "RITM0090195",
    "dia": "2026-12-18",
    "franja": "Spare",
@@ -122,7 +105,21 @@ window.DATOS_GTD = {
    "resp": "IBM"
   },
   {
+   "ticket": "INC0061886",
+   "dia": "2026-12-21",
+   "franja": "PM",
+   "sla": "Cumple",
+   "resp": "Reg.Civil"
+  },
+  {
    "ticket": "INC0065018",
+   "dia": "2026-12-21",
+   "franja": "PM",
+   "sla": "Cumple",
+   "resp": "Reg.Civil"
+  },
+  {
+   "ticket": "INC0065088",
    "dia": "2026-12-21",
    "franja": "PM",
    "sla": "Cumple",
@@ -169,13 +166,6 @@ window.DATOS_GTD = {
    "franja": "AM",
    "sla": "Cumple",
    "resp": "Reg.Civil"
-  },
-  {
-   "ticket": "INC0065088",
-   "dia": "Sin fecha",
-   "franja": "Sin franja",
-   "sla": "Cumple",
-   "resp": ""
   }
  ]
 };
