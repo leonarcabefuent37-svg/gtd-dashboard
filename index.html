@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casos GTD: AM/PM y SLA</title>
 <meta name="claude:search" content="Panel de casos de servicio en curso: cuántos están coordinados en la mañana (AM) o en la tarde (PM), cuántos hay cada día y cuántos cumplen o no el SLA. Muestra cifras grandes arriba, barras apiladas por día y una tabla. Es un tablero o reporte de cumplimiento con solo totales.">
@@ -99,7 +100,7 @@ footer b{color:var(--ink)}
 <footer id="pie">Se actualiza cada una hora desde la planilla de servicio.</footer>
 </main>
 <div id="tip" role="tooltip"></div>
-<script src="datos.js"></script>
+<script>document.write('<script src="datos.js?v=' + Date.now() + '"><\/script>'); setTimeout(() => location.reload(), 30 * 60 * 1000);</script>
 <script>
 {
 const D = window.DATOS_GTD;
@@ -169,7 +170,7 @@ if (!D) {
     else {
       const sel = casos.filter(c => (!dia || c.dia === dia) && (!k || c.franja === k || c.sla === k));
       $('det-titulo').textContent = `${titulo} (${sel.length})`;
-      L.innerHTML = sel.map(c => `<li><b>${esc(c.ticket)}</b><span>${esc(fmt(c.dia))} · ${esc(c.franja)} · ${esc(c.sla)}</span></li>`).join('') || '<li>Sin tickets.</li>';
+      L.innerHTML = sel.map(c => `<li><b>${esc(c.ticket)}</b><span>${esc(fmt(c.dia))} · ${esc(c.franja)} · ${esc(c.sla)}${c.resp ? ' · ' + esc(c.resp) : ''}</span></li>`).join('') || '<li>Sin tickets.</li>';
     }
     $('detalle').hidden = false;
     $('detalle').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
