@@ -1,5 +1,5 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-20 12:00",
+ "actualizado": "2026-12-20 20:29",
  "total": 16,
  "franja": {
   "AM": 3,
