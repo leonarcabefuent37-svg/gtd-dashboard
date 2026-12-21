@@ -1,35 +1,35 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-21 12:50",
- "total": 20,
+ "actualizado": "2026-12-21 13:50",
+ "total": 18,
  "franja": {
   "AM": 4,
-  "PM": 11,
+  "PM": 10,
   "Spare": 4,
-  "Sin franja": 1
+  "Sin franja": 0
  },
  "sla": {
-  "Cumple": 14,
+  "Cumple": 13,
   "No cumple": 5,
-  "Sin dato": 1
+  "Sin dato": 0
  },
  "dias": [
   {
    "dia": "2026-12-21",
    "AM": 1,
-   "PM": 7,
+   "PM": 5,
    "Spare": 2,
    "Sin franja": 0,
-   "Cumple": 6,
-   "No cumple": 4,
+   "Cumple": 5,
+   "No cumple": 3,
    "Sin dato": 0
   },
   {
    "dia": "2026-12-22",
    "AM": 2,
-   "PM": 3,
+   "PM": 4,
    "Spare": 2,
    "Sin franja": 0,
-   "Cumple": 6,
+   "Cumple": 7,
    "No cumple": 1,
    "Sin dato": 0
   },
@@ -48,10 +48,10 @@ window.DATOS_GTD = {
    "AM": 0,
    "PM": 1,
    "Spare": 0,
-   "Sin franja": 1,
-   "Cumple": 1,
-   "No cumple": 0,
-   "Sin dato": 1
+   "Sin franja": 0,
+   "Cumple": 0,
+   "No cumple": 1,
+   "Sin dato": 0
   }
  ],
  "casos": [
@@ -63,20 +63,6 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
-   "ticket": "INC0065018",
-   "dia": "2026-12-21",
-   "franja": "PM",
-   "sla": "Cumple",
-   "resp": "Reg.Civil"
-  },
-  {
-   "ticket": "INC0065019",
-   "dia": "2026-12-21",
-   "franja": "PM",
-   "sla": "Cumple",
-   "resp": "IBM"
-  },
-  {
    "ticket": "INC0065088",
    "dia": "2026-12-21",
    "franja": "PM",
@@ -84,18 +70,18 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
+   "ticket": "INC0065743",
+   "dia": "2026-12-21",
+   "franja": "PM",
+   "sla": "Cumple",
+   "resp": "IBM"
+  },
+  {
    "ticket": "RITM0088838",
    "dia": "2026-12-21",
    "franja": "PM",
    "sla": "Cumple",
    "resp": "Reg.Civil"
-  },
-  {
-   "ticket": "RITM0090859",
-   "dia": "2026-12-21",
-   "franja": "PM",
-   "sla": "No cumple",
-   "resp": "IBM"
   },
   {
    "ticket": "RITM0091242",
@@ -154,6 +140,13 @@ window.DATOS_GTD = {
    "resp": "IBM"
   },
   {
+   "ticket": "INC0065019",
+   "dia": "2026-12-22",
+   "franja": "PM",
+   "sla": "Cumple",
+   "resp": "IBM"
+  },
+  {
    "ticket": "RITM0092189",
    "dia": "2026-12-22",
    "franja": "PM",
@@ -182,18 +175,11 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
-   "ticket": "INC0065743",
+   "ticket": "RITM0090859",
    "dia": "Sin fecha",
    "franja": "PM",
-   "sla": "Cumple",
-   "resp": ""
-  },
-  {
-   "ticket": "INC0061886",
-   "dia": "Sin fecha",
-   "franja": "Sin franja",
-   "sla": "Sin dato",
-   "resp": ""
+   "sla": "No cumple",
+   "resp": "IBM"
   }
  ]
 };
