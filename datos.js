@@ -1,11 +1,11 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-22 00:01",
+ "actualizado": "2026-12-22 08:34",
  "total": 16,
  "franja": {
   "AM": 3,
-  "PM": 7,
+  "PM": 8,
   "Spare": 5,
-  "Sin franja": 1
+  "Sin franja": 0
  },
  "sla": {
   "Cumple": 12,
@@ -16,10 +16,10 @@ window.DATOS_GTD = {
   {
    "dia": "2026-12-22",
    "AM": 3,
-   "PM": 5,
+   "PM": 6,
    "Spare": 4,
    "Sin franja": 0,
-   "Cumple": 10,
+   "Cumple": 11,
    "No cumple": 2,
    "Sin dato": 0
   },
@@ -38,8 +38,8 @@ window.DATOS_GTD = {
    "AM": 0,
    "PM": 1,
    "Spare": 0,
-   "Sin franja": 1,
-   "Cumple": 1,
+   "Sin franja": 0,
+   "Cumple": 0,
    "No cumple": 1,
    "Sin dato": 0
   }
@@ -86,6 +86,13 @@ window.DATOS_GTD = {
    "franja": "PM",
    "sla": "Cumple",
    "resp": "IBM"
+  },
+  {
+   "ticket": "INC0065864",
+   "dia": "2026-12-22",
+   "franja": "PM",
+   "sla": "Cumple",
+   "resp": "Reg.Civil"
   },
   {
    "ticket": "RITM0091242",
@@ -149,13 +156,6 @@ window.DATOS_GTD = {
    "franja": "PM",
    "sla": "No cumple",
    "resp": "IBM"
-  },
-  {
-   "ticket": "INC0065864",
-   "dia": "Sin fecha",
-   "franja": "Sin franja",
-   "sla": "Cumple",
-   "resp": ""
   }
  ]
 };
