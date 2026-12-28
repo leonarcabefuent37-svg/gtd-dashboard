@@ -1,36 +1,36 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-28 12:38",
+ "actualizado": "2026-12-28 13:38",
  "total": 19,
  "franja": {
-  "AM": 4,
+  "AM": 5,
   "PM": 6,
-  "Spare": 6,
+  "Spare": 5,
   "Sin franja": 3
  },
  "sla": {
-  "Cumple": 10,
+  "Cumple": 9,
   "No cumple": 8,
-  "Sin dato": 1
+  "Sin dato": 2
  },
  "dias": [
   {
    "dia": "2026-12-28",
-   "AM": 2,
+   "AM": 1,
    "PM": 2,
-   "Spare": 3,
+   "Spare": 2,
    "Sin franja": 0,
-   "Cumple": 1,
-   "No cumple": 6,
+   "Cumple": 0,
+   "No cumple": 5,
    "Sin dato": 0
   },
   {
    "dia": "2026-12-29",
-   "AM": 2,
+   "AM": 4,
    "PM": 4,
    "Spare": 2,
    "Sin franja": 0,
-   "Cumple": 6,
-   "No cumple": 2,
+   "Cumple": 7,
+   "No cumple": 3,
    "Sin dato": 0
   },
   {
@@ -49,9 +49,9 @@ window.DATOS_GTD = {
    "PM": 0,
    "Spare": 0,
    "Sin franja": 3,
-   "Cumple": 2,
+   "Cumple": 1,
    "No cumple": 0,
-   "Sin dato": 1
+   "Sin dato": 2
   }
  ],
  "casos": [
@@ -61,13 +61,6 @@ window.DATOS_GTD = {
    "franja": "AM",
    "sla": "No cumple",
    "resp": "Reg.Civil"
-  },
-  {
-   "ticket": "RITM0093737",
-   "dia": "2026-12-28",
-   "franja": "AM",
-   "sla": "Cumple",
-   "resp": "IBM"
   },
   {
    "ticket": "INC0065950",
@@ -98,13 +91,6 @@ window.DATOS_GTD = {
    "resp": "IBM"
   },
   {
-   "ticket": "INC0066278",
-   "dia": "2026-12-28",
-   "franja": "Spare",
-   "sla": "No cumple",
-   "resp": "IBM"
-  },
-  {
    "ticket": "INC0065970",
    "dia": "2026-12-29",
    "franja": "AM",
@@ -112,7 +98,21 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
+   "ticket": "INC0066278",
+   "dia": "2026-12-29",
+   "franja": "AM",
+   "sla": "No cumple",
+   "resp": "IBM"
+  },
+  {
    "ticket": "INC0067293",
+   "dia": "2026-12-29",
+   "franja": "AM",
+   "sla": "Cumple",
+   "resp": "IBM"
+  },
+  {
+   "ticket": "RITM0093737",
    "dia": "2026-12-29",
    "franja": "AM",
    "sla": "Cumple",
@@ -185,7 +185,7 @@ window.DATOS_GTD = {
    "ticket": "RITM0094535",
    "dia": "Sin fecha",
    "franja": "Sin franja",
-   "sla": "Cumple",
+   "sla": "Sin dato",
    "resp": ""
   }
  ]
