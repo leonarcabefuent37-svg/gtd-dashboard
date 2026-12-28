@@ -1,36 +1,36 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-28 15:38",
+ "actualizado": "2026-12-28 16:39",
  "total": 19,
  "franja": {
-  "AM": 5,
-  "PM": 7,
+  "AM": 4,
+  "PM": 8,
   "Spare": 4,
   "Sin franja": 3
  },
  "sla": {
-  "Cumple": 8,
+  "Cumple": 9,
   "No cumple": 9,
-  "Sin dato": 2
+  "Sin dato": 1
  },
  "dias": [
   {
    "dia": "2026-12-28",
-   "AM": 1,
-   "PM": 2,
+   "AM": 0,
+   "PM": 1,
    "Spare": 1,
    "Sin franja": 0,
    "Cumple": 0,
-   "No cumple": 4,
+   "No cumple": 2,
    "Sin dato": 0
   },
   {
    "dia": "2026-12-29",
    "AM": 4,
-   "PM": 5,
+   "PM": 7,
    "Spare": 2,
    "Sin franja": 0,
    "Cumple": 6,
-   "No cumple": 5,
+   "No cumple": 7,
    "Sin dato": 0
   },
   {
@@ -49,26 +49,12 @@ window.DATOS_GTD = {
    "PM": 0,
    "Spare": 0,
    "Sin franja": 3,
-   "Cumple": 1,
+   "Cumple": 2,
    "No cumple": 0,
-   "Sin dato": 2
+   "Sin dato": 1
   }
  ],
  "casos": [
-  {
-   "ticket": "INC0066291",
-   "dia": "2026-12-28",
-   "franja": "AM",
-   "sla": "No cumple",
-   "resp": "Reg.Civil"
-  },
-  {
-   "ticket": "INC0065950",
-   "dia": "2026-12-28",
-   "franja": "PM",
-   "sla": "No cumple",
-   "resp": "Reg.Civil"
-  },
   {
    "ticket": "RITM0088838",
    "dia": "2026-12-28",
@@ -112,6 +98,13 @@ window.DATOS_GTD = {
    "resp": "IBM"
   },
   {
+   "ticket": "INC0065950",
+   "dia": "2026-12-29",
+   "franja": "PM",
+   "sla": "No cumple",
+   "resp": "Reg.Civil"
+  },
+  {
    "ticket": "INC0065978",
    "dia": "2026-12-29",
    "franja": "PM",
@@ -124,6 +117,13 @@ window.DATOS_GTD = {
    "franja": "PM",
    "sla": "No cumple",
    "resp": "IBM"
+  },
+  {
+   "ticket": "INC0066291",
+   "dia": "2026-12-29",
+   "franja": "PM",
+   "sla": "No cumple",
+   "resp": "Reg.Civil"
   },
   {
    "ticket": "INC0067338",
@@ -182,10 +182,10 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
-   "ticket": "RITM0094535",
+   "ticket": "RITM0094696",
    "dia": "Sin fecha",
    "franja": "Sin franja",
-   "sla": "Sin dato",
+   "sla": "Cumple",
    "resp": ""
   }
  ]
