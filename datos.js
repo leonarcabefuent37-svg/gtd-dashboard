@@ -1,5 +1,5 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-29 10:13",
+ "actualizado": "2026-12-29 11:14",
  "total": 17,
  "franja": {
   "AM": 3,
@@ -15,21 +15,21 @@ window.DATOS_GTD = {
  "dias": [
   {
    "dia": "2026-12-29",
-   "AM": 3,
+   "AM": 2,
    "PM": 7,
    "Spare": 3,
    "Sin franja": 0,
-   "Cumple": 5,
+   "Cumple": 4,
    "No cumple": 8,
    "Sin dato": 0
   },
   {
    "dia": "2026-12-30",
-   "AM": 0,
+   "AM": 1,
    "PM": 1,
    "Spare": 0,
    "Sin franja": 0,
-   "Cumple": 1,
+   "Cumple": 2,
    "No cumple": 0,
    "Sin dato": 0
   },
@@ -50,13 +50,6 @@ window.DATOS_GTD = {
    "dia": "2026-12-29",
    "franja": "AM",
    "sla": "No cumple",
-   "resp": "IBM"
-  },
-  {
-   "ticket": "INC0067293",
-   "dia": "2026-12-29",
-   "franja": "AM",
-   "sla": "Cumple",
    "resp": "IBM"
   },
   {
@@ -137,6 +130,13 @@ window.DATOS_GTD = {
    "resp": "IBM"
   },
   {
+   "ticket": "INC0067753",
+   "dia": "2026-12-30",
+   "franja": "AM",
+   "sla": "Cumple",
+   "resp": "IBM"
+  },
+  {
    "ticket": "RITM0094354",
    "dia": "2026-12-30",
    "franja": "PM",
@@ -158,7 +158,7 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
-   "ticket": "INC0067753",
+   "ticket": "INC0067765",
    "dia": "Sin fecha",
    "franja": "Sin franja",
    "sla": "Cumple",
