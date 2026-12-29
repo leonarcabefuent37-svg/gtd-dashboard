@@ -1,5 +1,5 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-28 22:54",
+ "actualizado": "2026-12-29 08:13",
  "total": 18,
  "franja": {
   "AM": 4,
@@ -134,7 +134,7 @@ window.DATOS_GTD = {
    "dia": "2026-12-29",
    "franja": "Spare",
    "sla": "No cumple",
-   "resp": "IBM"
+   "resp": "Reg.Civil"
   },
   {
    "ticket": "INC0067306",
