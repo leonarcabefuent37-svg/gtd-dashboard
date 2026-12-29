@@ -1,26 +1,26 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-29 08:13",
- "total": 18,
+ "actualizado": "2026-12-29 09:13",
+ "total": 17,
  "franja": {
-  "AM": 4,
+  "AM": 3,
   "PM": 9,
   "Spare": 3,
   "Sin franja": 2
  },
  "sla": {
   "Cumple": 8,
-  "No cumple": 9,
+  "No cumple": 8,
   "Sin dato": 1
  },
  "dias": [
   {
    "dia": "2026-12-29",
-   "AM": 4,
+   "AM": 3,
    "PM": 8,
    "Spare": 3,
    "Sin franja": 0,
    "Cumple": 6,
-   "No cumple": 9,
+   "No cumple": 8,
    "Sin dato": 0
   },
   {
@@ -45,13 +45,6 @@ window.DATOS_GTD = {
   }
  ],
  "casos": [
-  {
-   "ticket": "INC0065970",
-   "dia": "2026-12-29",
-   "franja": "AM",
-   "sla": "No cumple",
-   "resp": "Reg.Civil"
-  },
   {
    "ticket": "INC0066278",
    "dia": "2026-12-29",
