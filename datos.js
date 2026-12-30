@@ -1,14 +1,14 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-30 11:01",
- "total": 15,
+ "actualizado": "2026-12-30 12:01",
+ "total": 14,
  "franja": {
   "AM": 1,
-  "PM": 5,
-  "Spare": 4,
-  "Sin franja": 5
+  "PM": 4,
+  "Spare": 5,
+  "Sin franja": 4
  },
  "sla": {
-  "Cumple": 6,
+  "Cumple": 5,
   "No cumple": 7,
   "Sin dato": 2
  },
@@ -16,11 +16,21 @@ window.DATOS_GTD = {
   {
    "dia": "2026-12-30",
    "AM": 0,
-   "PM": 4,
+   "PM": 3,
+   "Spare": 1,
+   "Sin franja": 0,
+   "Cumple": 0,
+   "No cumple": 4,
+   "Sin dato": 0
+  },
+  {
+   "dia": "2026-12-31",
+   "AM": 0,
+   "PM": 0,
    "Spare": 3,
    "Sin franja": 0,
    "Cumple": 3,
-   "No cumple": 4,
+   "No cumple": 0,
    "Sin dato": 0
   },
   {
@@ -38,8 +48,8 @@ window.DATOS_GTD = {
    "AM": 0,
    "PM": 1,
    "Spare": 0,
-   "Sin franja": 4,
-   "Cumple": 2,
+   "Sin franja": 3,
+   "Cumple": 1,
    "No cumple": 1,
    "Sin dato": 2
   }
@@ -67,13 +77,6 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
-   "ticket": "RITM0094354",
-   "dia": "2026-12-30",
-   "franja": "PM",
-   "sla": "Cumple",
-   "resp": "Reg.Civil"
-  },
-  {
    "ticket": "INC0067765",
    "dia": "2026-12-30",
    "franja": "Spare",
@@ -82,14 +85,21 @@ window.DATOS_GTD = {
   },
   {
    "ticket": "INC0067772",
-   "dia": "2026-12-30",
+   "dia": "2026-12-31",
    "franja": "Spare",
    "sla": "Cumple",
    "resp": "Reg.Civil"
   },
   {
    "ticket": "INC0067927",
-   "dia": "2026-12-30",
+   "dia": "2026-12-31",
+   "franja": "Spare",
+   "sla": "Cumple",
+   "resp": "Reg.Civil"
+  },
+  {
+   "ticket": "INC0068162",
+   "dia": "2026-12-31",
    "franja": "Spare",
    "sla": "Cumple",
    "resp": "Reg.Civil"
@@ -137,17 +147,10 @@ window.DATOS_GTD = {
    "resp": "Reg.Civil"
   },
   {
-   "ticket": "INC0067753",
+   "ticket": "RITM0094354",
    "dia": "Sin fecha",
    "franja": "Sin franja",
    "sla": "Sin dato",
-   "resp": ""
-  },
-  {
-   "ticket": "INC0068162",
-   "dia": "Sin fecha",
-   "franja": "Sin franja",
-   "sla": "Cumple",
    "resp": ""
   }
  ]
