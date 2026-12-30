@@ -1,26 +1,26 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-30 12:01",
- "total": 14,
+ "actualizado": "2026-12-30 13:01",
+ "total": 13,
  "franja": {
   "AM": 1,
-  "PM": 4,
-  "Spare": 5,
-  "Sin franja": 4
+  "PM": 5,
+  "Spare": 4,
+  "Sin franja": 3
  },
  "sla": {
   "Cumple": 5,
   "No cumple": 7,
-  "Sin dato": 2
+  "Sin dato": 1
  },
  "dias": [
   {
    "dia": "2026-12-30",
    "AM": 0,
    "PM": 3,
-   "Spare": 1,
+   "Spare": 0,
    "Sin franja": 0,
    "Cumple": 0,
-   "No cumple": 4,
+   "No cumple": 3,
    "Sin dato": 0
   },
   {
@@ -36,11 +36,11 @@ window.DATOS_GTD = {
   {
    "dia": "2027-01-04",
    "AM": 1,
-   "PM": 0,
+   "PM": 1,
    "Spare": 1,
    "Sin franja": 1,
    "Cumple": 1,
-   "No cumple": 2,
+   "No cumple": 3,
    "Sin dato": 0
   },
   {
@@ -48,10 +48,10 @@ window.DATOS_GTD = {
    "AM": 0,
    "PM": 1,
    "Spare": 0,
-   "Sin franja": 3,
+   "Sin franja": 2,
    "Cumple": 1,
    "No cumple": 1,
-   "Sin dato": 2
+   "Sin dato": 1
   }
  ],
  "casos": [
@@ -75,13 +75,6 @@ window.DATOS_GTD = {
    "franja": "PM",
    "sla": "No cumple",
    "resp": "Reg.Civil"
-  },
-  {
-   "ticket": "INC0067765",
-   "dia": "2026-12-30",
-   "franja": "Spare",
-   "sla": "No cumple",
-   "resp": "IBM"
   },
   {
    "ticket": "INC0067772",
@@ -110,6 +103,13 @@ window.DATOS_GTD = {
    "franja": "AM",
    "sla": "Cumple",
    "resp": "IBM"
+  },
+  {
+   "ticket": "INC0067765",
+   "dia": "2027-01-04",
+   "franja": "PM",
+   "sla": "No cumple",
+   "resp": "Reg.Civil"
   },
   {
    "ticket": "INC0067306",
@@ -145,13 +145,6 @@ window.DATOS_GTD = {
    "franja": "Sin franja",
    "sla": "Cumple",
    "resp": "Reg.Civil"
-  },
-  {
-   "ticket": "RITM0094354",
-   "dia": "Sin fecha",
-   "franja": "Sin franja",
-   "sla": "Sin dato",
-   "resp": ""
   }
  ]
 };
