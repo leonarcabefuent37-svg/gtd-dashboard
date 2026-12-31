@@ -1,5 +1,5 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-31 13:17",
+ "actualizado": "2026-12-31 14:17",
  "total": 23,
  "franja": {
   "AM": 3,
@@ -8,8 +8,8 @@ window.DATOS_GTD = {
   "Sin franja": 4
  },
  "sla": {
-  "Cumple": 15,
-  "No cumple": 7,
+  "Cumple": 14,
+  "No cumple": 8,
   "Sin dato": 1
  },
  "dias": [
@@ -29,8 +29,8 @@ window.DATOS_GTD = {
    "PM": 4,
    "Spare": 7,
    "Sin franja": 1,
-   "Cumple": 10,
-   "No cumple": 5,
+   "Cumple": 9,
+   "No cumple": 6,
    "Sin dato": 0
   },
   {
@@ -150,7 +150,7 @@ window.DATOS_GTD = {
    "ticket": "INC0068242",
    "dia": "2027-01-04",
    "franja": "Spare",
-   "sla": "Cumple",
+   "sla": "No cumple",
    "resp": "IBM"
   },
   {
