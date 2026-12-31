@@ -1,5 +1,5 @@
 window.DATOS_GTD = {
- "actualizado": "2026-12-31 00:04",
+ "actualizado": "2026-12-31 02:45",
  "total": 16,
  "franja": {
   "AM": 2,
@@ -14,26 +14,6 @@ window.DATOS_GTD = {
  },
  "dias": [
   {
-   "dia": "2026-12-04",
-   "AM": 0,
-   "PM": 0,
-   "Spare": 3,
-   "Sin franja": 0,
-   "Cumple": 2,
-   "No cumple": 1,
-   "Sin dato": 0
-  },
-  {
-   "dia": "2026-12-06",
-   "AM": 0,
-   "PM": 1,
-   "Spare": 0,
-   "Sin franja": 0,
-   "Cumple": 0,
-   "No cumple": 1,
-   "Sin dato": 0
-  },
-  {
    "dia": "2026-12-31",
    "AM": 1,
    "PM": 0,
@@ -47,10 +27,20 @@ window.DATOS_GTD = {
    "dia": "2027-01-04",
    "AM": 1,
    "PM": 1,
-   "Spare": 1,
+   "Spare": 4,
    "Sin franja": 1,
-   "Cumple": 1,
-   "No cumple": 3,
+   "Cumple": 3,
+   "No cumple": 4,
+   "Sin dato": 0
+  },
+  {
+   "dia": "2027-01-06",
+   "AM": 0,
+   "PM": 1,
+   "Spare": 0,
+   "Sin franja": 0,
+   "Cumple": 0,
+   "No cumple": 1,
    "Sin dato": 0
   },
   {
@@ -65,34 +55,6 @@ window.DATOS_GTD = {
   }
  ],
  "casos": [
-  {
-   "ticket": "INC0068214",
-   "dia": "2026-12-04",
-   "franja": "Spare",
-   "sla": "No cumple",
-   "resp": "IBM"
-  },
-  {
-   "ticket": "INC0068242",
-   "dia": "2026-12-04",
-   "franja": "Spare",
-   "sla": "Cumple",
-   "resp": "IBM"
-  },
-  {
-   "ticket": "INC0068258",
-   "dia": "2026-12-04",
-   "franja": "Spare",
-   "sla": "Cumple",
-   "resp": "IBM"
-  },
-  {
-   "ticket": "RITM0091340",
-   "dia": "2026-12-06",
-   "franja": "PM",
-   "sla": "No cumple",
-   "resp": "Reg.Civil"
-  },
   {
    "ticket": "INC0068301",
    "dia": "2026-12-31",
@@ -153,6 +115,34 @@ window.DATOS_GTD = {
    "ticket": "INC0065008",
    "dia": "2027-01-04",
    "franja": "Spare",
+   "sla": "No cumple",
+   "resp": "Reg.Civil"
+  },
+  {
+   "ticket": "INC0068214",
+   "dia": "2027-01-04",
+   "franja": "Spare",
+   "sla": "No cumple",
+   "resp": "IBM"
+  },
+  {
+   "ticket": "INC0068242",
+   "dia": "2027-01-04",
+   "franja": "Spare",
+   "sla": "Cumple",
+   "resp": "IBM"
+  },
+  {
+   "ticket": "INC0068258",
+   "dia": "2027-01-04",
+   "franja": "Spare",
+   "sla": "Cumple",
+   "resp": "IBM"
+  },
+  {
+   "ticket": "RITM0091340",
+   "dia": "2027-01-06",
+   "franja": "PM",
    "sla": "No cumple",
    "resp": "Reg.Civil"
   },
